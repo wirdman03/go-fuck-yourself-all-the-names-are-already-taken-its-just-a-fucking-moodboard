@@ -9,8 +9,8 @@
     "start": "electron .",
     "build:web": "python3 scripts/build.py",
     "test": "node --test tests/core.test.cjs tests/disk.test.cjs tests/sharing.test.mjs tests/mail.test.mjs tests/collaboration.test.mjs tests/projects15.test.mjs tests/proxy.test.mjs tests/telemetry.test.mjs",
-    "dist:mac": "electron-builder --mac dmg zip --universal",
-    "dist:win": "electron-builder --win nsis portable"
+    "dist:mac": "electron-builder --mac dmg zip --universal --publish never",
+    "dist:win": "electron-builder --win nsis portable --publish never"
   },
   "devDependencies": {
     "electron": "45.6.0",
