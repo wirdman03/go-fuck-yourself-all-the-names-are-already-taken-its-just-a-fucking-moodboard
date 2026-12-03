@@ -2,6 +2,12 @@
 
 The same editor is provided as an offline HTML file, a desktop application and an optional self-hosted sharing service.
 
+## 1.5.0-beta.3
+
+- Public GitHub links for source, Mac downloads and the self-hosting guide.
+- Complete Docker/HTTPS deployment example with a dedicated proxy network and explicit client-IP trust.
+- Browser and desktop editions link to the same project documentation; native external links are limited to the configured repository, guide and release.
+
 ## 1.5.0-beta.2
 
 - Received local copies can be moved to trash without reconnecting their former server. Suspended sharing and missing or already trashed remote projects no longer block local removal.

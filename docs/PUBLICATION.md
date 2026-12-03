@@ -11,7 +11,7 @@ Le DMG est un **fichier de release**, pas un fichier à committer dans Git. Les 
 Après avoir créé le dépôt GitHub, configurez son URL réelle :
 
 ```sh
-python3 scripts/configure-publication.py https://github.com/VOTRE-COMPTE/VOTRE-DEPOT --tag v1.5.0-beta.2
+python3 scripts/configure-publication.py https://github.com/VOTRE-COMPTE/VOTRE-DEPOT --tag v1.5.0-beta.3
 python3 scripts/build.py
 ```
 

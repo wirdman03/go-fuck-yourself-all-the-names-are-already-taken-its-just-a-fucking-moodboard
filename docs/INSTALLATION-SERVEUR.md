@@ -33,7 +33,7 @@ cp .env.example .env
 
 ```dotenv
 PUBLIC_ORIGIN=https://moodboard.example.org
-MOODBOARD_VERSION=1.5.0-beta.2
+MOODBOARD_VERSION=1.5.0-beta.3
 MAX_ARCHIVE_MIB=64
 QUOTA_MIB=10240
 ALLOWED_CLIENT_ORIGINS=

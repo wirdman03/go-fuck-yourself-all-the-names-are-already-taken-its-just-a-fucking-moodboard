@@ -1,5 +1,5 @@
 'use strict';
-const {app,BrowserWindow,session,dialog,Menu,ipcMain,safeStorage}=require('electron');
+const {app,BrowserWindow,session,dialog,Menu,ipcMain,safeStorage,shell}=require('electron');
 const fs=require('node:fs/promises');
 const path=require('node:path'),{pathToFileURL}=require('node:url');
 const html=path.join(__dirname,'../dist/Moodboard.html'),appURL=pathToFileURL(html).href;
@@ -32,7 +32,7 @@ function installConnectionStorage(){
 }
 function createWindow(){
  window=new BrowserWindow({width:1280,height:850,minWidth:700,minHeight:500,title:'Moodboard',backgroundColor:'#101012',show:false,webPreferences:{preload:path.join(__dirname,'preload.cjs'),nodeIntegration:false,contextIsolation:true,sandbox:true,webSecurity:true,spellcheck:false}});
- window.webContents.setWindowOpenHandler(()=>({action:'deny'}));
+ window.webContents.setWindowOpenHandler(({url})=>{try{const publication=require('../src/publication.json'),repo=publication.repositoryUrl,allowed=[repo,repo+'/blob/main/docs/INSTALLATION-SERVEUR.md',repo+'/releases/tag/'+encodeURIComponent(publication.releaseTag)];if(/^https:\/\/github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+$/.test(repo)&&allowed.includes(url))shell.openExternal(url).catch(()=>{});}catch{}return{action:'deny'};});
  window.webContents.on('will-navigate',(event,url)=>{if(url.split('#')[0]!==appURL)event.preventDefault();});
  window.webContents.on('will-attach-webview',event=>event.preventDefault());
  window.once('ready-to-show',()=>window.show());
