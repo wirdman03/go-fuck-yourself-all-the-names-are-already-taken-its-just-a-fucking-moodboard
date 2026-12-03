@@ -32,7 +32,7 @@ npm ci
 npm run dist:mac
 ```
 
-Le DMG et le ZIP universels sont produits sous `desktop-release/`, pour Intel et Apple Silicon. Ils ne sont pas notarialisés par ce processus. Le workflow `release-build.yml` construit les paquets et fournit des artefacts ; il ne publie pas automatiquement une release.
+Le DMG et le ZIP universels sont produits sous `desktop-release/`, pour Intel et Apple Silicon. Ils ne sont pas notarialisés par ce processus. Le workflow `release-build.yml` construit les paquets et fournit des artefacts. Le workflow `publish-release.yml` reconstruit et publie une bêta sur demande manuelle, ou lorsque le message d’un commit poussé sur main contient `[publish release]`. Ses droits d’écriture sont limités à ce job de publication. Il utilise le jeton éphémère fourni par GitHub Actions, sans mot de passe personnel. Ne réutilisez pas un tag déjà publié ; augmentez la version pour une nouvelle release.
 
 ## Fichiers de la release
 

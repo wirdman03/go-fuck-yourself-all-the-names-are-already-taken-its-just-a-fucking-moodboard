@@ -24,3 +24,5 @@ output/
 **/activity-observation.json
 
 deploy/restore.override.yaml
+
+release-assets/

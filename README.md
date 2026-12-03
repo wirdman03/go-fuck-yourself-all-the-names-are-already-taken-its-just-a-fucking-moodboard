@@ -8,6 +8,18 @@ Un moodboard libre pour organiser ses idées : images, vidéos, documents, notes
 
 **Utilisez-le seul sur votre ordinateur, ou partagez certains projets sur votre propre serveur.** Les applications Mac et web permettent toutes deux le travail local et la connexion à plusieurs serveurs. Aucun serveur personnel n’est nécessaire pour rejoindre un projet partagé.
 
+## Un aperçu
+
+![Un canevas Moodboard avec images, notes, checklist et palette de couleurs](docs/images/canevas.png)
+
+Disposez vos idées librement sur un canevas et regroupez les cartes en piles.
+
+![L’accueil Moodboard avec trois projets locaux](docs/images/accueil.png)
+
+Retrouvez vos projets sur l’accueil ; les onglets séparent les projets locaux et ceux de vos serveurs.
+
+*Captures de l’application avec des projets fictifs. Images de référence issues de la démonstration Inkadra, avec les attributions conservées dans [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Aucune donnée utilisateur réelle n’est montrée.*
+
 ## Télécharger et commencer
 
 - **Mac Intel ou Apple Silicon** : ouvrez l’onglet **Releases** de ce dépôt et téléchargez le fichier `Moodboard-1.5.0-beta.3-mac-universal.dmg`. macOS 13 minimum. Ouvrez le DMG puis glissez Moodboard dans Applications.

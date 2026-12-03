@@ -1,0 +1,37 @@
+name: Publish downloadable beta
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+permissions:
+  contents: read
+jobs:
+  publish:
+    if: github.event_name == 'workflow_dispatch' || contains(github.event.head_commit.message, '[publish release]')
+    runs-on: macos-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: npm ci
+      - run: npm ci --prefix server
+      - run: python3 scripts/build.py
+      - run: npm test
+      - run: npm run dist:mac
+      - name: Prepare public downloads and checksums
+        run: python3 scripts/prepare-release-assets.py
+      - name: Publish the verified beta
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          VERSION=$(node -p "require('./package.json').version")
+          gh release create "v$VERSION" release-assets/* --target "$GITHUB_SHA" --title "Moodboard $VERSION" --notes-file docs/NOTES-RELEASE-PUBLIQUE.md --prerelease
