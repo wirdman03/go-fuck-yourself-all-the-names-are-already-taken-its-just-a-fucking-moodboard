@@ -1,3 +1,13 @@
+## Édition des cartes (1.5.0-beta.4)
+
+Une carte texte possède une seule zone éditable. Cliquez dans le texte puis sur le bouton de mise en forme de la barre du bas pour choisir police, taille, couleur, gras, alignement horizontal et position verticale. Un texte vidé reste vide. Les anciens titres et descriptions sont présentés ensemble, sans perte de texte.
+
+Cliquez sur le pourtour d’une carte pour la sélectionner. ⌘C/⌘V sur Mac ou Ctrl+C/Ctrl+V sur PC en crée une copie indépendante, avec ses piles, sous-canevas, styles, liens internes et références de médias. Cela fonctionne entre les projets du même stockage local. Entre deux installations, exportez/importez le fichier .moodboard pour transférer aussi les médias. Dans un champ texte, les raccourcis copient et collent du texte normalement.
+
+Supprimer (ou Retour arrière sur Mac) retire la sélection. Le menu contextuel propose aussi Supprimer la sélection. Supprimer un canevas retire ses sous-canevas et cartes, tandis que les fichiers médias déjà stockés ne sont pas effacés par cette action. Les copies de secours de projet restent disponibles.
+
+Le canevas permet des positions négatives : aucune butée à gauche ou en haut. Maintenez Maj hors d’un champ texte pour déplacer le plan avec la main, puis relâchez pour retrouver l’outil précédent. Utilisez l’outil Sélection multiple ou Ctrl/⌘ pour sélectionner plusieurs cartes.
+
 ## Version 1.5 — projets, plusieurs serveurs et application web
 
 - **Accueil** affiche tous les projets ; **Projets** seulement ceux en local ; **En ligne** agrège les projets accessibles sur les serveurs connectés. Un filtre d’un autre onglet ne masque plus une création locale.

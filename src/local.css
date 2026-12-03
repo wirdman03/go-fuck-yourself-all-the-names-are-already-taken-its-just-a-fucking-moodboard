@@ -221,3 +221,16 @@ html,body{margin:0!important;padding:0!important;background:#101012!important;he
 @media(max-width:760px){#bm-canvas .ml-retained-copy{top:105px;left:10px;right:10px;flex-wrap:wrap}}
 
 #bm-canvas .ml-server-guide>a,#bm-canvas .ml-server-guide>button{display:inline-flex;margin:6px 8px 10px 0;text-decoration:none}#bm-canvas .ml-server-guide>a[hidden],#bm-canvas .ml-settings-section>a[hidden]{display:none}#bm-canvas .ml-settings-section>a{display:inline-flex;margin:6px 8px 6px 0;text-decoration:none;align-items:center}
+
+/* Text cards are a single editable surface; the surrounding padding remains a drag target. */
+#bm-canvas .mc-text-node{display:flex;flex-direction:column}
+#bm-canvas .mc-text-node>.mc-body{display:flex;flex-direction:column;flex:1;min-height:0;padding:14px;overflow:hidden;cursor:grab}
+#bm-canvas .mc-text-node .mc-note-text{flex:none;height:auto;min-height:0;max-height:100%;line-height:1.45;overflow:auto;cursor:text}
+#bm-canvas .mc-mini-note{display:flex;flex-direction:column;padding:14px}
+#bm-canvas .mc-mini-note-text{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;overflow:hidden;flex:none;max-height:100%}
+#bm-canvas .mc-text-options{display:grid;grid-template-columns:1fr 1fr;gap:10px;padding-top:8px}
+#bm-canvas .mc-text-options .mc-bold-option{grid-column:1/-1;display:flex;align-items:center;gap:7px;font-weight:700}
+#bm-canvas .mc-format .mc-bold-option input{width:16px;height:16px;accent-color:#7297f3}
+#bm-canvas .mc-text-options [hidden]{display:none}
+
+#bm-canvas.mc-hand .mc-node,#bm-canvas.mc-hand .mc-node *{cursor:grab;user-select:none}

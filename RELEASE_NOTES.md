@@ -1,3 +1,13 @@
+## 1.5.0-beta.4 — Édition des cartes
+
+- Carte texte à zone unique, sans titre imposé ; titre et note des anciens projets restent affichés ensemble jusqu’à leur édition.
+- Gras, taille, couleur et centrage horizontal/vertical du texte, conservés dans les sauvegardes et les aperçus.
+- Déplacement et redimensionnement au-delà de l’origine du canevas, y compris vers la gauche et le haut.
+- Copier/coller les cartes et sélections avec les raccourcis natifs (⌘C/⌘V sur Mac, Ctrl+C/Ctrl+V sur PC), piles et canevas imbriqués compris. Les médias restent référencés dans le stockage de l’installation ; pour un transfert entre installations, utiliser un export .moodboard.
+- Suppression au clavier et par le menu ; la suppression d’un canevas retire aussi son contenu et son arborescence. L’édition de texte conserve son comportement natif.
+- Maj maintenu active temporairement la main ; relâcher Maj revient à l’outil précédent. La sélection multiple reste accessible via son outil et Ctrl/⌘.
+- Comptes toujours propres à chaque serveur ; aucune identité commune entre serveurs annoncée dans cette version.
+
 # Moodboard — first downloadable beta
 
 The same editor is provided as an offline HTML file, a desktop application and an optional self-hosted sharing service.
