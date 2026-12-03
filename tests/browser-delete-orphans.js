@@ -1,0 +1,19 @@
+async page=>{
+ const errors=[],oldServerRequests=[];page.on('pageerror',e=>errors.push(e.message));page.on('request',r=>{if(r.url().includes('old-server.example.invalid'))oldServerRequests.push(r.url());});
+ await page.locator('#ml-welcome-continue').click();await page.locator('#ml-shortcut-later').click();
+ for(const title of ['Old test A','Old test B','Old test C']){
+  await page.locator('#mc-new-project').click();await page.locator('#mc-project-name').fill(title);await page.locator('#mc-create-project').click();await page.locator('[data-add=text]').click();await page.locator('.mc-note-text').fill('Preserved trash content');await page.locator('#ml-editor-save').click();await page.waitForFunction(()=>!document.querySelector('#ml-editor-save').disabled);await page.locator('#mc-back-projects').click();await page.waitForFunction(()=>document.querySelector('#ml-home-state').textContent.includes('Enregistré sur cet appareil'));
+ }
+ await page.evaluate(async()=>{const item=(await indexedDB.databases()).find(d=>d.name.startsWith('moodboard-projects-'));const db=await new Promise((resolve,reject)=>{const r=indexedDB.open(item.name);r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});const records=await new Promise((resolve,reject)=>{const r=db.transaction('workspace').objectStore('workspace').getAll();r.onsuccess=()=>resolve(r.result);r.onerror=()=>reject(r.error);});const latest=records.sort((a,b)=>b.revision-a.revision)[0];const links={};for(const p of latest.data.projects)links[p.id]={localId:p.id,server:'https://old-server.example.invalid',remoteId:'remote-'+p.id,account:'old-account',role:'owner',suspended:p.title==='Old test B'};await new Promise((resolve,reject)=>{const tx=db.transaction('settings','readwrite');tx.objectStore('settings').put({id:'sharing-links-v1',value:links});tx.oncomplete=resolve;tx.onabort=()=>reject(tx.error);});db.close();});
+ await page.reload();await page.locator('#mc-home').waitFor({state:'visible'});
+ await page.locator('#ml-project-select').click();await page.locator('#ml-project-select-all').click();await page.locator('#ml-project-delete').click();
+ const confirmation=await page.locator('#ml-dialog-message').textContent();if(confirmation.includes('corbeille du serveur'))throw Error('Orphaned copies presented as server deletion');
+ await page.getByRole('button',{name:'Annuler',exact:true}).last().click();if(await page.locator('.mc-project-tile').count()!==3)throw Error('Cancel removed a project');
+ await page.locator('#ml-project-delete').click();await page.getByRole('button',{name:'Supprimer les projets',exact:true}).click();await page.waitForFunction(()=>document.querySelector('#ml-project-operation').textContent.startsWith('3 projet(s) supprimé(s).'));
+ if(await page.locator('.mc-project-tile').count()!==0)throw Error('Orphaned project remains');
+ await page.reload();await page.locator('#mc-home').waitFor({state:'visible'});if(await page.locator('.mc-project-tile').count()!==0)throw Error('Deleted project reappeared');
+ await page.locator('#ml-project-trash').click();await page.locator('#ml-dialog').waitFor({state:'visible'});if(await page.locator('#ml-dialog-content').getByRole('button',{name:'Restaurer',exact:true}).count()!==3)throw Error('Recoverable trash copies missing');
+ await page.locator('#ml-dialog-content').getByRole('button',{name:'Restaurer',exact:true}).first().click();await page.locator('.mc-note-text').waitFor();if(await page.locator('.mc-note-text').inputValue()!=='Preserved trash content')throw Error('Restoration lost content');
+ if(oldServerRequests.length||errors.length)throw Error(JSON.stringify({oldServerRequests,errors}));
+ return {checks:['Three orphaned local copies deleted without connecting their former server','Suspended owner copy deleted locally','Cancel preserves projects','Deleted copies stay absent after reload','Trash restoration preserves text'],pageErrors:errors};
+}

@@ -1,0 +1,17 @@
+async page=>{
+ const errors=[];page.on('pageerror',e=>errors.push(e.message));
+ await page.locator('#ml-welcome-continue').click();await page.locator('#ml-shortcut').waitFor({state:'visible'});
+ if(await page.locator('#ml-location').isVisible())throw Error('Storage came before installation');
+ await page.locator('#ml-shortcut-show').click();if(!(await page.locator('#ml-shortcut-steps').textContent()).includes('Ajouter au Dock'))throw Error('Safari install guidance missing');
+ await page.locator('#ml-shortcut-show').click();await page.locator('#ml-shortcut').waitFor({state:'hidden'});await page.waitForFunction(()=>document.querySelector('#ml-home-state').textContent.includes('Enregistré sur cet appareil'));
+ const other=await page.context().newPage();other.on('pageerror',e=>errors.push(e.message));await other.goto(page.url());await other.locator('#ml-location').waitFor({state:'visible'});
+ if(await other.locator('#ml-welcome').isVisible())throw Error('Busy storage incorrectly started onboarding');
+ if(!(await other.locator('#ml-location-error').textContent()).includes('autre fenêtre'))throw Error('Missing lock explanation');
+ const retry=other.getByRole('button',{name:'Réessayer l’ouverture',exact:true});if(!await retry.isEnabled())throw Error('Retry is disabled');
+ await page.close();await retry.click();await other.waitForFunction(()=>document.querySelector('#ml-home-state').textContent.includes('Enregistré sur cet appareil'));if(await other.locator('#ml-location').isVisible())throw Error('Retry did not recover');
+ const browser=other.context().browser(),standalone=await browser.newContext();const app=await standalone.newPage();await app.addInitScript(()=>Object.defineProperty(navigator,'standalone',{value:true}));app.on('pageerror',e=>errors.push(e.message));await app.goto(other.url());await app.locator('#ml-welcome-continue').click();await app.waitForFunction(()=>document.querySelector('#ml-home-state').textContent.includes('Enregistré sur cet appareil'));
+ if(await app.locator('#ml-shortcut').isVisible()||await app.locator('#ml-location').isVisible())throw Error('Dock app requested installation/storage setup');
+ await app.locator('#ml-home-settings').click();await app.locator('[data-settings-tab=about]').click();if(await app.locator('#ml-install-app').isVisible())throw Error('Installed app still offers installation');await standalone.close();
+ const failed=await browser.newContext();const blocked=await failed.newPage();await blocked.addInitScript(()=>{const open=indexedDB.open.bind(indexedDB);let first=true;indexedDB.open=function(name,...rest){if(first&&name==='moodboard-local-preferences-v1'){first=false;throw Error('Synthetic storage temporarily unavailable');}return open(name,...rest);};});blocked.on('pageerror',e=>errors.push(e.message));await blocked.goto(other.url());await blocked.locator('#ml-location').waitFor({state:'visible'});if((await blocked.locator('#ml-location-error').textContent()).includes('transaction'))throw Error('Null database error escaped');await blocked.getByRole('button',{name:'Réessayer l’ouverture',exact:true}).click();await blocked.locator('#ml-welcome').waitFor({state:'visible'});await failed.close();
+ if(errors.length)throw Error(errors.join('; '));return{checks:['Safari: welcome then installation then storage','Second tab shows useful error and enabled retry','Closing first tab and retry reopens storage','Standalone/Dock mode never offers installation','Transient IndexedDB failure is recoverable without null transaction'],pageErrors:errors};
+}

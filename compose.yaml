@@ -1,0 +1,33 @@
+services:
+  sharing:
+    image: moodboard-sharing:${MOODBOARD_VERSION:-1.5.0-beta.2}
+    build:
+      context: .
+      dockerfile: server/Dockerfile
+    environment:
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:-http://127.0.0.1:18930}
+      ALLOWED_CLIENT_ORIGINS: ${ALLOWED_CLIENT_ORIGINS:-}
+      TRUSTED_PROXY_IP: ${TRUSTED_PROXY_IP:-}
+      MAX_ARCHIVE_MIB: ${MAX_ARCHIVE_MIB:-64}
+      QUOTA_MIB: ${QUOTA_MIB:-2048}
+    ports:
+      - "127.0.0.1:${PORT:-18930}:18930"
+    volumes:
+      - projects:/data
+      - backups:/backups
+    restart: unless-stopped
+    init: true
+    mem_limit: 768m
+    pids_limit: 128
+    stop_grace_period: 30s
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD, node, server/health.mjs]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+volumes:
+  projects:
+  backups:

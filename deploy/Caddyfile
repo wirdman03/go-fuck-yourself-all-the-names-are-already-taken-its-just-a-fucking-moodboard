@@ -1,0 +1,10 @@
+{$PUBLIC_ORIGIN} {
+    header {
+        X-Content-Type-Options nosniff
+        Referrer-Policy no-referrer
+        Strict-Transport-Security "max-age=2592000"
+    }
+    reverse_proxy sharing:18930 {
+        header_up X-Moodboard-Client-IP {remote_host}
+    }
+}

@@ -1,0 +1,1 @@
+{"name":"moodboard-sharing-server","private":true,"type":"module","dependencies":{"nodemailer":"10.6.3","yjs":"13.6.33"},"devDependencies":{"esbuild":"0.28.2"}}

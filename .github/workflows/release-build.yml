@@ -1,0 +1,39 @@
+name: Build downloadable applications
+on:
+  workflow_dispatch:
+  push:
+    tags: ["v*"]
+permissions:
+  contents: read
+jobs:
+  build:
+    strategy:
+      matrix:
+        os: [macos-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+          cache: npm
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: npm ci
+      - run: npm ci --prefix server --omit=dev
+      - run: npm run build:web
+      - run: npm test
+      - if: runner.os == 'macOS'
+        run: npm run dist:mac
+      - if: runner.os == 'Windows'
+        run: npm run dist:win
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Moodboard-${{ runner.os }}
+          path: |
+            desktop-release/*.dmg
+            desktop-release/*.zip
+            desktop-release/*.exe
+            dist/Moodboard.html
+            dist/Moodboard-source.zip

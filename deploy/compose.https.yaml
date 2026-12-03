@@ -1,0 +1,60 @@
+name: moodboard
+services:
+  sharing:
+    image: moodboard-sharing:${MOODBOARD_VERSION:-1.5.0-beta.2}
+    build:
+      context: ..
+      dockerfile: server/Dockerfile
+    environment:
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?Configure PUBLIC_ORIGIN in .env}
+      ALLOWED_CLIENT_ORIGINS: ${ALLOWED_CLIENT_ORIGINS:-}
+      TRUSTED_PROXY_IP: 172.30.73.2
+      MAX_ARCHIVE_MIB: ${MAX_ARCHIVE_MIB:-64}
+      QUOTA_MIB: ${QUOTA_MIB:-2048}
+    volumes:
+      - projects:/data
+      - backups:/backups
+    networks:
+      application:
+        ipv4_address: 172.30.73.3
+    restart: unless-stopped
+    init: true
+    mem_limit: 768m
+    pids_limit: 128
+    stop_grace_period: 30s
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: [no-new-privileges:true]
+    healthcheck:
+      test: [CMD, node, server/health.mjs]
+      interval: 30s
+      timeout: 5s
+      start_period: 15s
+  proxy:
+    image: caddy:2-alpine
+    environment:
+      PUBLIC_ORIGIN: ${PUBLIC_ORIGIN:?Configure PUBLIC_ORIGIN in .env}
+    ports:
+      - "80:80"
+      - "443:443"
+    volumes:
+      - ./Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+    networks:
+      application:
+        ipv4_address: 172.30.73.2
+    restart: unless-stopped
+    cap_drop: [ALL]
+    cap_add: [NET_BIND_SERVICE]
+    security_opt: [no-new-privileges:true]
+volumes:
+  projects:
+  backups:
+  caddy_data:
+  caddy_config:
+networks:
+  application:
+    ipam:
+      config:
+        - subnet: 172.30.73.0/24

@@ -1,0 +1,72 @@
+{
+  "name": "moodboard-desktop",
+  "version": "1.5.0-beta.2",
+  "description": "Local-first moodboards with optional self-hosted project sharing",
+  "author": "Moodboard contributors",
+  "license": "AGPL-3.0-only",
+  "main": "desktop/main.cjs",
+  "scripts": {
+    "start": "electron .",
+    "build:web": "python3 scripts/build.py",
+    "test": "node --test tests/core.test.cjs tests/disk.test.cjs tests/sharing.test.mjs tests/mail.test.mjs tests/collaboration.test.mjs tests/projects15.test.mjs tests/proxy.test.mjs tests/telemetry.test.mjs",
+    "dist:mac": "electron-builder --mac dmg zip --universal",
+    "dist:win": "electron-builder --win nsis portable"
+  },
+  "devDependencies": {
+    "electron": "45.6.0",
+    "electron-builder": "26.18.0"
+  },
+  "build": {
+    "appId": "org.moodboard.desktop",
+    "productName": "Moodboard",
+    "electronVersion": "45.6.0",
+    "directories": {
+      "output": "desktop-release",
+      "buildResources": "desktop/assets"
+    },
+    "files": [
+      "desktop/main.cjs",
+      "desktop/preload.cjs",
+      "dist/Moodboard.html",
+      "dist/Moodboard-source.zip",
+      "LICENSE",
+      "THIRD_PARTY_NOTICES.md",
+      "vendor/*LICENSE.txt",
+      "package.json"
+    ],
+    "asar": true,
+    "mac": {
+      "category": "public.app-category.productivity",
+      "icon": "src/brand-icon.png",
+      "identity": null,
+      "target": [
+        "dmg",
+        "zip"
+      ]
+    },
+    "win": {
+      "icon": "src/brand-icon.png",
+      "target": [
+        "nsis",
+        "portable"
+      ],
+      "signExecutable": false
+    },
+    "nsis": {
+      "artifactName": "Moodboard-${version}-win-${arch}-setup.${ext}",
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "portable": {
+      "artifactName": "Moodboard-${version}-win-${arch}-portable.${ext}"
+    },
+    "artifactName": "Moodboard-${version}-${os}-${arch}.${ext}",
+    "npmRebuild": false
+  },
+  "overrides": {
+    "tar": "8.1.0",
+    "minimatch@>=7": "11.0.10"
+  }
+}

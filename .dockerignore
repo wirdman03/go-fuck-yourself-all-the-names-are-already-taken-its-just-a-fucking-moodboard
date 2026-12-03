@@ -1,0 +1,15 @@
+.git
+._*
+**/._*
+.DS_Store
+moodboard-data
+server-data
+backups
+.env
+tests
+dist/editor-check.js
+
+node_modules
+desktop-release
+
+**/node_modules

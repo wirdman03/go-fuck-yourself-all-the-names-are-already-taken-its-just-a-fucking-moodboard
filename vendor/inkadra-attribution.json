@@ -1,0 +1,30 @@
+{
+  "source": "https://github.com/inkadra/inkadra",
+  "commit": "50291715f5bb0d005037c8d71b0e5a32718d33a1",
+  "archive": "apps/server/demo/last-train.inkadra",
+  "license": "AGPL-3.0-only",
+  "documentation": "https://github.com/inkadra/inkadra/blob/main/docs/demo-project.md",
+  "changes": "Embedded four original JPEG assets unchanged; independently implemented UI guided by screenshots; no Inkadra JavaScript or CSS copied.",
+  "assets": [
+    {
+      "sample": "platform",
+      "filename": "platform.jpg",
+      "sha256": "9476d7bcada19c9e8581773600fc0cab78bb361781ea303fcb6d124735e10d11"
+    },
+    {
+      "sample": "warm",
+      "filename": "diner.jpg",
+      "sha256": "ba45d16b7a930a683cfc95f9391929285d5ff29a78ce9653bb43bc652dd602b5"
+    },
+    {
+      "sample": "neon",
+      "filename": "rain.jpg",
+      "sha256": "d7df8ed2b2e802dc060fa4406b0d4d19160bf74b6db7b684075d097833a346f4"
+    },
+    {
+      "sample": "red",
+      "filename": "tunnel.jpg",
+      "sha256": "517c4c328828e86ad33447a4fdcf47d847b91307197c2f5c81e75af07a9c9b30"
+    }
+  ]
+}
