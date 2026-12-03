@@ -1,3 +1,11 @@
+## 1.5.0-beta.7 — Hiérarchie et annulation
+
+- Renommer les canevas, piles et cartes directement dans la barre latérale : crayon, double-clic sur le nom ou F2. Entrée valide ; Échap annule.
+- Sortir une carte ou une sélection vers le canevas parent par le menu contextuel, ou la déposer sur son parent dans la barre latérale ou sur le bouton de retour.
+- Annuler et rétablir les changements du plan avec les boutons et les raccourcis ⌘Z / ⌘⇧Z sur Mac, Ctrl+Z / Ctrl+Y sur PC, également dans le menu natif Mac.
+- Historique de session par projet, limité à 50 étapes et à 8 Mio. Les changements distants sur d’autres propriétés sont conservés ; une annulation incompatible avec une modification concurrente est refusée.
+- L’édition des champs texte garde son annulation native. Les suppressions et déplacements de groupes peuvent être annulés avec leurs références de médias.
+
 ## 1.5.0-beta.6 — Reprise du partage et repère de version
 
 - Le blocage de modifications locales après une interruption n’est plus présenté comme une panne du serveur.

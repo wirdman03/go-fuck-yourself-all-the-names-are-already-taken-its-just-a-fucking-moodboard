@@ -23,6 +23,7 @@
   root.querySelector('.mc-dock').inert=read;
   for(const el of $('mc-nodes').querySelectorAll('[contenteditable]'))el.contentEditable=String(!read);
   for(const el of $('mc-nodes').querySelectorAll('input,textarea,button'))el.disabled=read;
+  for(const el of root.querySelectorAll('.mc-nav-rename-button'))el.disabled=read;historyPaint();
   sharingPaintChrome();
  }
  root.addEventListener('pointerdown',e=>{if(!sharingReadOnly()||e.target.closest('dialog'))return;if(e.target.closest('#mc-nodes')&&!e.target.closest('a,video')){e.preventDefault();e.stopImmediatePropagation();}else if(e.target.closest('[data-nav-key]'))e.stopImmediatePropagation();},true);

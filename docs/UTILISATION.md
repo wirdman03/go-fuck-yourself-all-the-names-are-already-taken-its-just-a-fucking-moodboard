@@ -1,3 +1,13 @@
+## Renommer, sortir d’un canevas et annuler (1.5.0-beta.7)
+
+Dans la barre latérale, utilisez le crayon ou double-cliquez sur un nom pour le modifier ; F2 fonctionne aussi sur un élément ayant le focus. Entrée valide, Échap abandonne. Le renommage d’une carte texte modifie sa première ligne et conserve le reste du texte.
+
+Pour sortir une carte ou plusieurs cartes sélectionnées d’un canevas imbriqué, choisissez **Sortir du canevas** dans le menu contextuel. Vous pouvez également les déposer sur le canevas parent dans la barre latérale ou sur le bouton de retour. Les médias et les liens internes de la sélection sont conservés.
+
+**⌘Z** sur Mac ou **Ctrl+Z** sur PC annule une modification du plan. **⌘⇧Z** ou **Ctrl+Y** la rétablit. Les deux boutons de la barre inférieure proposent les mêmes actions. Dans un champ texte, ces raccourcis conservent le fonctionnement habituel de l’éditeur de texte.
+
+L’historique reste disponible pendant la session, séparément pour chaque projet (50 étapes, 8 Mio maximum par projet). Il ne remplace pas les sauvegardes. Les modifications distantes sur d’autres propriétés restent conservées. Si un autre participant a modifié la même propriété depuis votre action, l’annulation est refusée pour préserver son travail. Un rechargement remet l’historique à zéro.
+
 ## Reprendre un projet partagé (1.5.0-beta.6)
 
 La connexion au serveur et l’état des modifications du projet sont distincts. Après une interruption, Moodboard compare la copie locale, sa dernière version confirmée et celle du serveur. Si le serveur n’a pas changé, ou s’il a déjà reçu les mêmes modifications, la synchronisation peut reprendre après une sauvegarde locale.

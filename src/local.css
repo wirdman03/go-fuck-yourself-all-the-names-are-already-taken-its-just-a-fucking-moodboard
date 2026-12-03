@@ -240,3 +240,9 @@ html,body{margin:0!important;padding:0!important;background:#101012!important;he
 
 #bm-canvas .ml-profile-caption .ml-client-version{font-size:10px;color:#999aa8;margin-top:4px;font-variant-numeric:tabular-nums}
 #bm-canvas .ml-about-version{color:#a5bfff;font-variant-numeric:tabular-nums}
+
+#bm-canvas .mc-nav-rename{flex:1;min-width:0;width:90px;background:#18181d;color:#eee;border:1px solid #819ffe;border-radius:5px;padding:6px;font-size:12px}
+#bm-canvas .mc-navitem[hidden]{display:none}
+#bm-canvas .mc-nav-rename-button{opacity:0;flex:none}
+#bm-canvas .mc-navrow:hover>.mc-nav-rename-button,#bm-canvas .mc-nav-rename-button:focus-visible{opacity:1}
+@media(pointer:coarse){#bm-canvas .mc-nav-rename-button{opacity:1}}

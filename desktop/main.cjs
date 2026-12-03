@@ -48,7 +48,7 @@ app.whenReady().then(()=>{
   callback(response===0?'tryAgain':'deny');
  });
  const template=[];if(process.platform==='darwin')template.push({label:'Moodboard',submenu:[{role:'about'},{type:'separator'},{role:'hide'},{role:'hideOthers'},{role:'unhide'},{type:'separator'},{role:'quit'}]});
- template.push({label:'Édition',submenu:[{role:'undo'},{role:'redo'},{type:'separator'},{role:'cut'},{role:'copy'},{role:'paste'},{role:'selectAll'}]},{label:'Affichage',submenu:[{role:'reload'},{role:'resetZoom'},{role:'zoomIn'},{role:'zoomOut'},{role:'togglefullscreen'}]},{label:'Fenêtre',submenu:[{role:'minimize'},{role:'close'}]});
+ template.push({label:'Édition',submenu:[{label:'Annuler',accelerator:'CommandOrControl+Z',click:()=>window?.webContents.send('moodboard:editor-command','undo')},{label:'Rétablir',accelerator:process.platform==='darwin'?'Shift+Command+Z':'Control+Y',click:()=>window?.webContents.send('moodboard:editor-command','redo')},{type:'separator'},{role:'cut'},{role:'copy'},{role:'paste'},{role:'selectAll'}]},{label:'Affichage',submenu:[{role:'reload'},{role:'resetZoom'},{role:'zoomIn'},{role:'zoomOut'},{role:'togglefullscreen'}]},{label:'Fenêtre',submenu:[{role:'minimize'},{role:'close'}]});
  Menu.setApplicationMenu(Menu.buildFromTemplate(template));
  createWindow();app.on('activate',()=>{if(!BrowserWindow.getAllWindows().length)createWindow();});
 });

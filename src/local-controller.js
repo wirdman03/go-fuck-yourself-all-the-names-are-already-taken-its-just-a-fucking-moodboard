@@ -14,7 +14,7 @@
   sharingPaintChrome();
  }
  function storageFailure(error){saveError=error;storagePaint(error.message||'Enregistrement impossible.',true);status('Sauvegarde impossible : '+(error.message||error));}
- function save(){if(!storageReady||sharingReadOnly()&&!sharingApplying)return;generation++;saveError=null;storagePaint();clearTimeout(saveTimer);saveTimer=setTimeout(()=>flushLocal().catch(()=>{}),350);}
+ function save(){if(!storageReady||sharingReadOnly()&&!sharingApplying)return;recordEditHistory();generation++;saveError=null;storagePaint();clearTimeout(saveTimer);saveTimer=setTimeout(()=>flushLocal().catch(()=>{}),350);}
  function flushLocal(options={}){
   clearTimeout(saveTimer);saveQueue=saveQueue.catch(()=>{}).then(async()=>{
    if(!storageReady)throw new Error('Le stockage local n’est pas prêt.');if(generation===savedGeneration&&!options.checkpoint)return localRecord;
@@ -60,7 +60,7 @@
   const current=Local.clean(data),replaceId=incoming.projects[0].id,removed=new Set(current.boards.filter(b=>b.project===replaceId).map(b=>b.id));current.boards=current.boards.filter(b=>!removed.has(b.id));current.projects=current.projects.filter(p=>p.id!==replaceId);for(const b of removed){delete current.nodes[b];delete current.links[b];}
   const occupied=new Set([...current.boards.map(b=>b.id),...Object.values(current.nodes).flat().map(n=>n.id)]);if(incoming.boards.some(b=>occupied.has(b.id))||Object.values(incoming.nodes).flat().some(n=>occupied.has(n.id)))incoming=remapProject(incoming,false);
   current.projects.push(...incoming.projects);current.boards.push(...incoming.boards);Object.assign(current.nodes,incoming.nodes);Object.assign(current.links,incoming.links);current.active=incoming.active;current.project=incoming.project;Local.validate(current);
-  const p=current.projects.find(p=>p.id===current.project);p.lastOpened=Date.now();p.lastBoard=current.active;localRecord=await store.commit(current,{screen:'editor',closedBranches:[]},{checkpoint:true,assets});data=await hydrate(current);generation++;savedGeneration=generation;selected=null;selectedIds.clear();closedBranches.clear();screen='editor';render();fit();storagePaint();scheduleDisk(current);
+  const p=current.projects.find(p=>p.id===current.project);p.lastOpened=Date.now();p.lastBoard=current.active;localRecord=await store.commit(current,{screen:'editor',closedBranches:[]},{checkpoint:true,assets});data=await hydrate(current);generation++;savedGeneration=generation;selected=null;selectedIds.clear();closedBranches.clear();screen='editor';render();editHistory.reset(current.project);observeHistory(current.project);fit();storagePaint();scheduleDisk(current);
  }
  async function openProjectFile(file){if(!file)return;mediaBusy++;try{const loaded=await Local.readArchive(file);await integrate(loaded.data,loaded.assets);status('Projet ouvert avec ses images et documents.');}catch(e){await notice('Impossible d’ouvrir ce projet',e.message+' Le travail déjà présent est conservé.');}finally{mediaBusy--;}}
  async function importMedia(files,type,placement=null){if(sharingReadOnly())return;
@@ -97,7 +97,7 @@
   }else{chosen.active=cached.data.active;chosen.project=cached.data.project;}}
   // The cache mirrors the chosen disk workspace. It is not a second user workspace.
   const record=await nextStore.commit(chosen,ui,{checkpoint:true,assets:loaded.assets});if(store&&store!==nextStore)store.db.close();store=nextStore;localRecord=record;rootDirectory=directory;workspaceIdentity=loaded.identity;bindings.clear();for(const [id,b]of loaded.foundBindings)bindings.set(id,b);
-  await preferences.setting('last-directory',browserManagedStorage?{browserManaged:true,name:directory.name}:{directory,name:directory.name});data=await hydrate(chosen);normalize();screen='home';closedBranches.clear();storageReady=true;generation=0;savedGeneration=0;root.inert=false;$('ml-location').close();render();fit();storagePaint();scheduleDisk(Local.clean(data));$('ml-legacy').hidden=!legacyCandidates().length;
+  await preferences.setting('last-directory',browserManagedStorage?{browserManaged:true,name:directory.name}:{directory,name:directory.name});data=await hydrate(chosen);normalize();editHistory.reset();screen='home';closedBranches.clear();storageReady=true;generation=0;savedGeneration=0;root.inert=false;$('ml-location').close();render();fit();storagePaint();scheduleDisk(Local.clean(data));$('ml-legacy').hidden=!legacyCandidates().length;
   await sharingWorkspaceReady();
   if(loaded.problems.length)await notice('Certains projets n’ont pas été ouverts',loaded.problems.join('\n')+'\nLes fichiers concernés n’ont pas été effacés.');
  }
