@@ -18,7 +18,7 @@ Disposez vos idées librement sur un canevas et regroupez les cartes en piles.
 
 Retrouvez vos projets sur l’accueil ; les onglets séparent les projets locaux et ceux de vos serveurs.
 
-*Captures de l’application avec des projets fictifs. Images de référence issues de la démonstration Inkadra, avec les attributions conservées dans [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Aucune donnée utilisateur réelle n’est montrée.*
+*Captures de l’application avec des projets fictifs. Visuels de démonstration originaux générés par IA : céramique, paysage et composition graphique. Aucune donnée utilisateur réelle n’est montrée.*
 
 ## Télécharger et commencer
 
