@@ -246,3 +246,10 @@ html,body{margin:0!important;padding:0!important;background:#101012!important;he
 #bm-canvas .mc-nav-rename-button{opacity:0;flex:none}
 #bm-canvas .mc-navrow:hover>.mc-nav-rename-button,#bm-canvas .mc-nav-rename-button:focus-visible{opacity:1}
 @media(pointer:coarse){#bm-canvas .mc-nav-rename-button{opacity:1}}
+
+/* Notes keep a compact optional title and a generous, directly editable body. */
+#bm-canvas .mc-note-node>.mc-node-header{padding:9px 14px 2px;min-height:28px;font-size:12px;flex:none}
+#bm-canvas .mc-note-title:empty:before{content:attr(data-placeholder);color:var(--mc-muted);font-weight:400;pointer-events:none}
+#bm-canvas .mc-note-node>.mc-body{padding:8px 14px 14px}
+#bm-canvas .mc-note-node .mc-note-text{flex:1;min-height:28px;height:100%;max-height:none;width:100%;font-size:14px}
+#bm-canvas .mc-mini-note-title{font-size:12px;font-weight:600;margin-bottom:8px;white-space:pre-wrap;overflow-wrap:anywhere}

@@ -1,3 +1,11 @@
+## 1.5.0-beta.8 — Notes avec titre et contenu
+
+- Le bouton Note / Texte libre permet de choisir une note avec petit titre facultatif et corps de texte, ou une inscription libre sans bandeau de titre.
+- La zone du corps de note remplit la place disponible et reste directement cliquable, même vide.
+- Le renommage latéral d’une note change uniquement son titre. Son contenu reste indépendant et enregistré.
+- Les anciennes cartes ayant encore un titre et un texte les présentent séparément. Les textes libres déjà créés restent sans titre ; le menu contextuel permet d’ajouter un petit titre ou de revenir au texte libre sans perdre le contenu.
+- Vérification Safari et Chrome : saisie réelle, titre effacé, annulation, sauvegarde et réouverture.
+
 ## 1.5.0-beta.7 — Hiérarchie et annulation
 
 - Renommer les canevas, piles et cartes directement dans la barre latérale : crayon, double-clic sur le nom ou F2. Entrée valide ; Échap annule.

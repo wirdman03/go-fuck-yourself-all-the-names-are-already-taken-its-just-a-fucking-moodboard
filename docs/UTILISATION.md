@@ -1,3 +1,9 @@
+## Notes et textes libres (1.5.0-beta.8)
+
+Le bouton **Note / Texte libre** de la barre inférieure ouvre deux choix. **Note** affiche un petit titre facultatif et un corps de texte indépendant en dessous ; cliquez directement dans la grande zone pour écrire. Le titre peut rester vide sans être remplacé par un nom imposé. **Texte libre** garde une seule zone, utile pour les grandes inscriptions sans bandeau.
+
+Le renommage dans la barre latérale change le titre d’une note et conserve son corps. Pour un texte libre, il modifie sa première ligne. Le menu contextuel d’une carte texte permet de passer d’un mode à l’autre ; le contenu est conservé.
+
 ## Renommer, sortir d’un canevas et annuler (1.5.0-beta.7)
 
 Dans la barre latérale, utilisez le crayon ou double-cliquez sur un nom pour le modifier ; F2 fonctionne aussi sur un élément ayant le focus. Entrée valide, Échap abandonne. Le renommage d’une carte texte modifie sa première ligne et conserve le reste du texte.
