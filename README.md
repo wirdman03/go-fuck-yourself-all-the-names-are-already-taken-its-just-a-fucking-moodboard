@@ -20,6 +20,18 @@ Retrouvez vos projets sur l’accueil ; les onglets séparent les projets locaux
 
 *Captures de l’application avec des projets fictifs. Visuels de démonstration originaux générés par IA : céramique, paysage et composition graphique. Aucune donnée utilisateur réelle n’est montrée.*
 
+## Relier les cartes et imbriquer des canevas
+
+Les cartes ne servent pas seulement à stocker des images. **Reliez-les** pour organiser une idée, montrer des associations ou construire un parcours visuel : choisissez l’outil **Relier deux cartes** dans la barre du bas, puis cliquez sur les deux cartes à connecter.
+
+Un **canevas peut contenir d’autres canevas**. Gardez une vue d’ensemble du projet, puis ouvrez un canevas pour disposer librement ses détails. Sa carte affiche un aperçu du plan qu’il contient ; double-cliquez dessus ou utilisez son bouton d’ouverture pour entrer dans ce plan. La barre latérale permet de retrouver la même hiérarchie.
+
+Une **pile** regroupe également les cartes, mais les range automatiquement en colonnes. Vous pouvez ainsi combiner les liens, les canevas libres et les piles dans le même projet.
+
+![Deux liens entre les cartes et un canevas contenant un autre canevas](docs/images/liens-et-canevas.png)
+
+Dans cet exemple fictif, une intention est reliée à une planche de matières, puis à une décision. La planche contient elle-même un canevas « Détails & choix ».
+
 ## Télécharger et commencer
 
 - **Mac Intel ou Apple Silicon** : ouvrez l’onglet **Releases** de ce dépôt et téléchargez le fichier `Moodboard-1.5.0-beta.3-mac-universal.dmg`. macOS 13 minimum. Ouvrez le DMG puis glissez Moodboard dans Applications.
@@ -32,6 +44,8 @@ Les téléchargements et leurs sommes SHA-256 sont fournis dans Releases. Cette 
 ## Ce que vous pouvez faire
 
 - Créer des projets, déplacer et redimensionner les cartes, sélectionner plusieurs éléments et les aligner.
+- Relier des cartes entre elles pour organiser des idées et afficher leurs associations.
+- Imbriquer des canevas dans d’autres canevas, avec aperçu du plan et navigation dans la hiérarchie.
 - Ranger dans des piles, ouvrir des canevas, personnaliser les icônes, couleurs et textes.
 - Importer des images, vidéos et documents et télécharger leurs fichiers originaux.
 - Enregistrer automatiquement, retrouver une copie de secours, exporter un projet portable `.moodboard`.
