@@ -1,3 +1,11 @@
+## Reprendre un projet partagé (1.5.0-beta.6)
+
+La connexion au serveur et l’état des modifications du projet sont distincts. Après une interruption, Moodboard compare la copie locale, sa dernière version confirmée et celle du serveur. Si le serveur n’a pas changé, ou s’il a déjà reçu les mêmes modifications, la synchronisation peut reprendre après une sauvegarde locale.
+
+Si les deux versions ont changé, le projet indique « Modifications locales à reprendre ». Cliquez Reprendre le projet : l’option Conserver ma copie et ouvrir le serveur enregistre votre travail dans une copie locale indépendante puis ouvre la version en ligne. Le contenu du serveur n’est pas remplacé. Les anciennes copies locales et les médias restent conservés.
+
+Le numéro de version est visible sous votre profil et dans Paramètres → À propos. Il identifie le client chargé sur cet appareil ; chaque application doit charger sa mise à jour séparément.
+
 ## Repères d’alignement (1.5.0-beta.5)
 
 Quand vous déplacez une carte ou une sélection, des repères bleus apparaissent près des bords ou des centres des autres cartes. Une légère aimantation aide à les aligner. La tolérance reste identique à l’écran quel que soit le zoom. Maintenez Alt pour un déplacement entièrement libre. Les repères disparaissent quand vous relâchez la carte.

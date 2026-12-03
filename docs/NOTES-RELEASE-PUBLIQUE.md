@@ -1,13 +1,13 @@
-# Moodboard 1.5.0-beta.5
+# Moodboard 1.5.0-beta.6
 
 Première bêta publique de **Go Fuck Yourself, All the Names Are Already Taken. It’s Just a Fucking Moodboard.** L’interface affiche **Moodboard · MB**.
 
 ## Télécharger
 
-- Mac Intel et Apple Silicon, macOS 13 minimum : `Moodboard-1.5.0-beta.5-mac-universal.dmg`. Ouvrez le DMG et glissez l’application dans Applications. Cette bêta n’est pas notarialisée ; ne désactivez pas les protections du système.
-- Installation sur votre serveur : `Moodboard-1.5.0-beta.5-sources-completes.zip`, avec le client construit et le [guide Docker/HTTPS](https://github.com/wirdman03/go-fuck-yourself-all-the-names-are-already-taken-its-just-a-fucking-moodboard/blob/main/docs/INSTALLATION-SERVEUR.md).
-- Client web à héberger : `Moodboard-1.5.0-beta.5-web.zip`.
-- HTML local pour Chrome/Edge : `Moodboard-1.5.0-beta.5.html`.
+- Mac Intel et Apple Silicon, macOS 13 minimum : `Moodboard-1.5.0-beta.6-mac-universal.dmg`. Ouvrez le DMG et glissez l’application dans Applications. Cette bêta n’est pas notarialisée ; ne désactivez pas les protections du système.
+- Installation sur votre serveur : `Moodboard-1.5.0-beta.6-sources-completes.zip`, avec le client construit et le [guide Docker/HTTPS](https://github.com/wirdman03/go-fuck-yourself-all-the-names-are-already-taken-its-just-a-fucking-moodboard/blob/main/docs/INSTALLATION-SERVEUR.md).
+- Client web à héberger : `Moodboard-1.5.0-beta.6-web.zip`.
+- HTML local pour Chrome/Edge : `Moodboard-1.5.0-beta.6.html`.
 - Empreintes des fichiers : `SHA256SUMS`.
 
 ## Fonctionnalités

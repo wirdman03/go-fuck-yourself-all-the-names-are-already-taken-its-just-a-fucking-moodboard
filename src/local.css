@@ -237,3 +237,6 @@ html,body{margin:0!important;padding:0!important;background:#101012!important;he
 
 #bm-canvas .mc-alignment-guides{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:4}
 #bm-canvas .mc-alignment-guides path{fill:none;stroke:#83b4ff;stroke-dasharray:5 4}
+
+#bm-canvas .ml-profile-caption .ml-client-version{font-size:10px;color:#999aa8;margin-top:4px;font-variant-numeric:tabular-nums}
+#bm-canvas .ml-about-version{color:#a5bfff;font-variant-numeric:tabular-nums}

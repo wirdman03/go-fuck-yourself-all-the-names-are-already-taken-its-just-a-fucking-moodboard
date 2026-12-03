@@ -80,14 +80,29 @@
   const incoming=sharingMapIncoming(next,wire),prior=link&&!focus?{project:data.project,active:data.active,screen,view:{...view}}:null;
   sharingApplying=true;root.inert=true;try{await sharingDownloadLiveAssets(next,{doc,assets:received.assets});await integrate(incoming,null,true);next.signature=contentSignature(Local.projectOnly(data,localId));sharingLinks[localId]=next;liveClients.set(localId,{doc,confirmedState:received.state,serverVector:Collab.bytes(received.vector),baseline:sharingWireSnapshot(next),assets:received.assets,remoteId:remote.id,server:sharingSession.base,revision:received.revision});await sharingSaveLinks();if(prior&&data.projects.some(p=>p.id===prior.project)){data.project=prior.project;if(board(prior.active))data.active=prior.active;screen=prior.screen;render();view=prior.view;transform();}}finally{sharingApplying=false;root.inert=false;sharingPaintReadOnly();}return next;
  }
+ const recoveryChecks=new Map();
+ async function sharingRecoverCompatible(link,remote,force=false){
+  const local=Local.projectOnly(data,link.localId),signature=contentSignature(local),baseline=link.signature;
+  if(!baseline||!remote?.active)return false;
+  if(signature===baseline){link.conflict=false;delete link.conflictStatus;await sharingSaveLinks();return true;}
+  if(!['owner','edit'].includes(remote.role))return false;
+  const previous=recoveryChecks.get(link.localId);if(!force&&(previous?.revision===remote.revision&&previous.signature===signature||[400,403,413,507].includes(link.conflictStatus)))return false;
+  const response=await sharingAPI('/api/projects/'+link.remoteId+'/live'),confirmed=sharingMapIncoming(link,Collab.snapshot(Collab.load(response.state),response.documentId)),remoteSignature=contentSignature(confirmed);
+  recoveryChecks.set(link.localId,{revision:remote.revision,signature});
+  if(remoteSignature!==baseline&&remoteSignature!==signature)return false;
+  // Preserve the pending local document before any retry. No remote replacement is used.
+  await flushLocal({checkpoint:true});await saveToDisk(link.localId,true);
+  if(remoteSignature===signature)link.signature=signature;
+  link.conflict=false;delete link.conflictStatus;liveClients.delete(link.localId);await sharingSaveLinks();return true;
+ }
  async function sharingSyncOne(link,remote){
   if(!data.projects.some(p=>p.id===link.localId))return;
   if(remote?.trashedAt){await sharingRetainLocally(link);return;}delete link.trashedAt;
   if(remote?.role==='owner'&&!remote.active){link.role='owner';link.suspended=true;link.blocked=false;await sharingSaveLinks();return;}
   if(!remote||!remote.active){await sharingRetainLocally(link);return;}
   link.suspended=false;link.role=remote.role;link.ownerName=remote.owner.name;link.blocked=false;
-  if(link.conflict){sharingMessage('La version officielle reste sur le serveur. Vos changements non confirmés sont conservés pour récupération.',true);return;}
-  try{await sharingLiveSync(link,remote);}catch(e){if([400,403,404,409,413,507].includes(e.status)){link.conflict=true;await sharingSaveLinks();}throw e;}
+  if(link.conflict&&!await sharingRecoverCompatible(link,remote)){sharingMessage('Deux versions sont conservées. Utilisez Reprendre le projet pour choisir une reprise sans perdre votre copie locale.',true);return;}
+  try{await sharingLiveSync(link,remote);}catch(e){if([400,403,404,409,413,507].includes(e.status)){link.conflict=true;link.conflictStatus=e.status;await sharingSaveLinks();}throw e;}
 
  }
  async function sharingSyncPass(){if(!sharingSession?.token||!storageReady)return;const state=await sharingRefresh();for(const link of Object.values(sharingLinks)){if(link.server!==sharingSession.base||link.account!==state.user.id)continue;await sharingSyncOne(link,state.projects.find(p=>p.id===link.remoteId));}await sharingRefreshOtherServers();sharingPaintReadOnly();if(screen==='home')renderProjectGrid();}

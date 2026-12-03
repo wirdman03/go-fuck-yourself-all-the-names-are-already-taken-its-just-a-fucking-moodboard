@@ -1,7 +1,7 @@
 # Moodboard · MB
 
 <!-- PUBLIC_LINKS -->
-[GitHub](https://github.com/wirdman03/go-fuck-yourself-all-the-names-are-already-taken-its-just-a-fucking-moodboard) · [Téléchargements Mac et sources](https://github.com/wirdman03/go-fuck-yourself-all-the-names-are-already-taken-its-just-a-fucking-moodboard/releases/tag/v1.5.0-beta.5) · [Installer son serveur](https://github.com/wirdman03/go-fuck-yourself-all-the-names-are-already-taken-its-just-a-fucking-moodboard/blob/main/docs/INSTALLATION-SERVEUR.md)
+[GitHub](https://github.com/wirdman03/go-fuck-yourself-all-the-names-are-already-taken-its-just-a-fucking-moodboard) · [Téléchargements Mac et sources](https://github.com/wirdman03/go-fuck-yourself-all-the-names-are-already-taken-its-just-a-fucking-moodboard/releases/tag/v1.5.0-beta.6) · [Installer son serveur](https://github.com/wirdman03/go-fuck-yourself-all-the-names-are-already-taken-its-just-a-fucking-moodboard/blob/main/docs/INSTALLATION-SERVEUR.md)
 <!-- /PUBLIC_LINKS -->
 
 Un moodboard libre pour organiser ses idées : images, vidéos, documents, notes, liens, listes, checklists, piles et canevas imbriqués.
@@ -34,7 +34,7 @@ Dans cet exemple fictif, une intention est reliée à une planche de matières, 
 
 ## Télécharger et commencer
 
-- **Mac Intel ou Apple Silicon** : ouvrez l’onglet **Releases** de ce dépôt et téléchargez le fichier `Moodboard-1.5.0-beta.5-mac-universal.dmg`. macOS 13 minimum. Ouvrez le DMG puis glissez Moodboard dans Applications.
+- **Mac Intel ou Apple Silicon** : ouvrez l’onglet **Releases** de ce dépôt et téléchargez le fichier `Moodboard-1.5.0-beta.6-mac-universal.dmg`. macOS 13 minimum. Ouvrez le DMG puis glissez Moodboard dans Applications.
 - **Safari ou Chrome** : ouvrez l’adresse HTTPS de votre serveur ou celle de la personne qui vous invite. Safari sur Mac : **Fichier → Ajouter au Dock**. Chrome propose **Installer** lorsqu’il reconnaît l’application.
 - **HTML local** : le fichier `dist/Moodboard.html` fonctionne hors ligne dans Chrome ou Edge.
 - **Installer son serveur** : suivez le [guide complet Docker + HTTPS](docs/INSTALLATION-SERVEUR.md). L’installation du client ne crée pas automatiquement un serveur.

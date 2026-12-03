@@ -87,3 +87,14 @@
 
  async function sharingRetainLocally(link){const p=data.projects.find(p=>p.id===link.localId);if(!p)return;delete sharingLinks[link.localId];liveClients.delete(link.localId);p.retainedCopy=true;await sharingSaveLinks();generation++;await flushLocal({checkpoint:true});await saveToDisk(p.id,false).catch(()=>{});if(screen==='home'||data.project===p.id)render();status('Le partage est arrêté ou votre accès a été retiré. Votre copie synchronisée est conservée comme projet local indépendant, avec les médias reçus.');}
  $('ml-retained-copy-create').onclick=async()=>{if(!sharingLinks[data.project]){openProjectSharing(data.project);return;}try{await sharingIndependentCopy();}catch(e){await notice('Copie locale non créée',e.message);}};
+
+ $('ml-retained-copy-resume').onclick=()=>sharingAction(async()=>{
+  const id=data.project,link=sharingLinks[id];if(!link)return;
+  if(!sharingConnection(link)?.session.token){openConnectionSettings();return;}
+  if(link.server!==sharingSession?.base)sharingChooseServer(link.server);
+  await sharingRefresh();const remote=sharingRemote(link);if(!remote?.active)throw Error('Ce projet ne fournit plus d’accès en ligne. Votre copie reste conservée.');
+  if(!link.conflict||await sharingRecoverCompatible(link,remote,true)){await sharingSyncOne(link,remote);sharingPaintChrome();return;}
+  const choice=await modal('Conserver les deux versions','Des changements existent sur cet appareil et sur le serveur. Une copie locale indépendante de votre travail sera enregistrée avant d’ouvrir la version en ligne. Aucun changement local ne sera envoyé à la place du travail du serveur.',[['cancel','Annuler'],['preserve','Conserver ma copie et ouvrir le serveur']]);
+  if(choice!=='preserve')return;
+  await sharingIndependentCopy(id);await sharingPull(remote,link,true,true);await flushLocal();await saveToDisk(id,true);sharingPaintChrome();status('Votre travail est conservé dans une copie locale indépendante ; le projet en ligne est de nouveau ouvert.');
+ });

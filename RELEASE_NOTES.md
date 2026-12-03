@@ -1,3 +1,11 @@
+## 1.5.0-beta.6 — Reprise du partage et repère de version
+
+- Le blocage de modifications locales après une interruption n’est plus présenté comme une panne du serveur.
+- Reprise automatique lorsque le serveur est resté identique à la dernière version confirmée, ou qu’il a déjà reçu les changements dont la confirmation a été perdue. Une copie de secours locale est écrite avant la reprise.
+- Si le serveur et la copie locale ont divergé, le bouton Reprendre le projet conserve une copie locale indépendante avant d’ouvrir la version en ligne. Aucune version distante n’est remplacée par cette action.
+- Le numéro de version est affiché sous le profil sur l’accueil et dans le plan, ainsi que dans À propos.
+- Recette navigateur sur données fictives : interruption avant envoi, changements concurrents des deux côtés, confirmation réseau perdue et réouverture du projet.
+
 ## 1.5.0-beta.5 — Repères d’alignement
 
 - Lignes de repère pendant le déplacement d’une carte ou d’un groupe, pour les bords et les centres horizontaux et verticaux.

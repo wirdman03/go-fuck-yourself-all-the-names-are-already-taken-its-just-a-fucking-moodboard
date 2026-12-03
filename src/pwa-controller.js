@@ -1,3 +1,4 @@
+ const clientVersion=/* CLIENT_VERSION */;
  // Installable web client; hosting the sharing service still requires Node/Docker on a server.
  let installPrompt=null;const browserManagedStorage=!window.showDirectoryPicker&&/^https?:$/.test(location.protocol)&&!!globalThis.indexedDB;
  function installedClient(){return !!window.moodboardDesktop||/Electron\//.test(navigator.userAgent)||!!navigator.standalone||['standalone','fullscreen','minimal-ui','window-controls-overlay'].some(mode=>matchMedia('(display-mode: '+mode+')').matches);}

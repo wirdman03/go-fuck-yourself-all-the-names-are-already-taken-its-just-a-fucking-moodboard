@@ -13,10 +13,11 @@ icon_uri='data:image/png;base64,'+base64.b64encode((root/brand['logoAsset']).rea
 collaboration=json.loads((root/'vendor/collaboration-build.json').read_text());assert hashlib.sha256((root/'server/collaboration.mjs').read_bytes()).hexdigest()==collaboration['adapterSHA256'],'Rebuild the collaboration bundle after editing its adapter'
 assert hashlib.sha256((root/'vendor/collaboration.js').read_bytes()).hexdigest()==collaboration['bundleSHA256'],'Collaboration bundle differs from its manifest'
 editor=(src/'editor.template.js').read_text().replace('/* LOCAL_CONTROLLER */',(src/'local-controller.js').read_text()).replace('/* SHARING_CONTROLLER */',(src/'sharing-controller.js').read_text()).replace('/* SHARING_UI */',(src/'sharing-ui.js').read_text()).replace('/* COLLABORATION_CONTROLLER */',(src/'collaboration-client.js').read_text()).replace('/* PROJECT_SHARING */',(src/'project-sharing.js').read_text()).replace('/* SERVER_CONNECTIONS */',(src/'server-connections.js').read_text()).replace('/* PROJECT_MANAGER */',(src/'project-manager.js').read_text()).replace('/* PWA_CONTROLLER */',(src/'pwa-controller.js').read_text().replace('/* PUBLICATION_CONFIG */',json.dumps(publication,ensure_ascii=False))).replace('/* DROP_CONTROLLER */',(src/'drop-controller.js').read_text()).replace('/* SELECTION_CLIPBOARD */',(src/'selection-clipboard.js').read_text())
+editor=editor.replace('/* CLIENT_VERSION */',json.dumps(version))
 (root/'dist').mkdir(exist_ok=True)
 (root/'dist'/'editor-check.js').write_text(editor)
 subprocess.run(['node','--check',str(root/'dist'/'editor-check.js')],check=True)
-markup=(src/'app.html').read_text().replace('<!-- APP_MARK -->','<img class="mc-brand-mark" alt="Moodboard · MB" width="48" height="48">')
+markup=(src/'app.html').read_text().replace('__APP_VERSION__',html_module.escape(version)).replace('<!-- APP_MARK -->','<img class="mc-brand-mark" alt="Moodboard · MB" width="48" height="48">')
 ids=re.findall(r'\bid="([^"]+)"',markup);assert len(ids)==len(set(ids)), 'Duplicate IDs'
 assert not set(re.findall(r"\$\('([^']+)'\)",editor))-set(ids),'Missing DOM reference'
 css=(src/'editor.css').read_text()+'\n'+(src/'local.css').read_text()
