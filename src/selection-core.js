@@ -25,5 +25,16 @@
   }
   Local.validate(next);return{data:next,ids:roots.map(n=>map.get(n.id))};
  }
- const api={capture,paste};global.MoodboardSelection=api;if(typeof module!=='undefined')module.exports=api;
+ function alignment(moving,others,threshold){
+  let xHit=null,yHit=null;
+  for(const box of others){
+   for(const a of [moving.x,moving.x+moving.w/2,moving.x+moving.w])for(const b of [box.x,box.x+box.w/2,box.x+box.w]){const delta=b-a;if(Math.abs(delta)<=threshold&&(!xHit||Math.abs(delta)<Math.abs(xHit.delta)))xHit={delta,at:b,box};}
+   for(const a of [moving.y,moving.y+moving.h/2,moving.y+moving.h])for(const b of [box.y,box.y+box.h/2,box.y+box.h]){const delta=b-a;if(Math.abs(delta)<=threshold&&(!yHit||Math.abs(delta)<Math.abs(yHit.delta)))yHit={delta,at:b,box};}
+  }
+  const dx=xHit?.delta||0,dy=yHit?.delta||0,guides=[];
+  if(xHit)guides.push({axis:'x',at:xHit.at,start:Math.min(moving.y+dy,xHit.box.y)-20,end:Math.max(moving.y+dy+moving.h,xHit.box.y+xHit.box.h)+20});
+  if(yHit)guides.push({axis:'y',at:yHit.at,start:Math.min(moving.x+dx,yHit.box.x)-20,end:Math.max(moving.x+dx+moving.w,yHit.box.x+yHit.box.w)+20});
+  return{dx,dy,guides};
+ }
+ const api={capture,paste,alignment};global.MoodboardSelection=api;if(typeof module!=='undefined')module.exports=api;
 })(globalThis);

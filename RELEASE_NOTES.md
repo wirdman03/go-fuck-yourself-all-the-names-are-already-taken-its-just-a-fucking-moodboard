@@ -1,3 +1,10 @@
+## 1.5.0-beta.5 — Repères d’alignement
+
+- Lignes de repère pendant le déplacement d’une carte ou d’un groupe, pour les bords et les centres horizontaux et verticaux.
+- Aimantation légère dans une tolérance de quatre pixels à l’écran, adaptée au zoom ; Alt permet de déplacer sans repères ni aimantation.
+- Les repères disparaissent au relâchement, à l’annulation ou au changement d’outil.
+- Comprend toutes les corrections d’édition de la bêta 4 ci-dessous.
+
 ## 1.5.0-beta.4 — Édition des cartes
 
 - Carte texte à zone unique, sans titre imposé ; titre et note des anciens projets restent affichés ensemble jusqu’à leur édition.

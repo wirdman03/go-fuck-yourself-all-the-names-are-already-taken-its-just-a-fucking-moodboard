@@ -1,3 +1,7 @@
+## Repères d’alignement (1.5.0-beta.5)
+
+Quand vous déplacez une carte ou une sélection, des repères bleus apparaissent près des bords ou des centres des autres cartes. Une légère aimantation aide à les aligner. La tolérance reste identique à l’écran quel que soit le zoom. Maintenez Alt pour un déplacement entièrement libre. Les repères disparaissent quand vous relâchez la carte.
+
 ## Édition des cartes (1.5.0-beta.4)
 
 Une carte texte possède une seule zone éditable. Cliquez dans le texte puis sur le bouton de mise en forme de la barre du bas pour choisir police, taille, couleur, gras, alignement horizontal et position verticale. Un texte vidé reste vide. Les anciens titres et descriptions sont présentés ensemble, sans perte de texte.

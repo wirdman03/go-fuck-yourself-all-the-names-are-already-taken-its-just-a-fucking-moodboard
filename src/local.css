@@ -234,3 +234,6 @@ html,body{margin:0!important;padding:0!important;background:#101012!important;he
 #bm-canvas .mc-text-options [hidden]{display:none}
 
 #bm-canvas.mc-hand .mc-node,#bm-canvas.mc-hand .mc-node *{cursor:grab;user-select:none}
+
+#bm-canvas .mc-alignment-guides{position:absolute;left:0;top:0;overflow:visible;pointer-events:none;z-index:4}
+#bm-canvas .mc-alignment-guides path{fill:none;stroke:#83b4ff;stroke-dasharray:5 4}
